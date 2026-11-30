@@ -30,6 +30,21 @@ const extension: IExtension = {
             isAllowed: (item: IArticle) => item.type === "text",
           },
         ],
+        authoring: {
+          // There seems to be a bug where current === next so we are fetching the current article from API instead of relying on current from FE
+          onUpdateBefore: async (_, next) =>
+            superdesk.entities.article.get(next._id).then(
+              (current) => ({
+                ...next,
+                extra: {
+                  ...next.extra,
+                  isBroadcastUpdated:
+                    (current.body_html ?? "") !== (next.body_html ?? ""),
+                },
+              }),
+              () => next,
+            ),
+        },
       },
     };
 
