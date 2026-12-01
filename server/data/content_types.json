@@ -987,10 +987,11 @@
     "label": "Broadcast Story",
     "priority": 0,
     "_id": "broadcast-story",
+    "type": "text",
     "enabled": true,
     "description": "English Broadcast Story.",
     "updated_by": "5f2448584be6f868d03d9a38",
-    "init_version": 1,
+    "init_version": 2,
     "schema": {
         "subject": {
             "required": false,
@@ -1107,7 +1108,7 @@
         "language": null,
         "company_codes": null
     },
-    "is_used": false,
+    "is_used": true,
     "editor": {
         "Filename": null,
         "sign_off": null,
