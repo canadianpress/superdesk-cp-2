@@ -16,6 +16,43 @@ import {
 import { WIDGET_ID } from "./constants";
 import { superdesk } from "./superdesk";
 
+const getLatestPublished = async ({ family_id, task: { desk } }: IArticle) => {
+  if (!family_id || !desk) return undefined;
+
+  try {
+    const { _items } = await superdesk.httpRequestJsonLocal<{
+      _items: Array<IArticle>;
+    }>({
+      method: "GET",
+      path: "/search",
+      urlParams: {
+        repo: "published",
+        source: {
+          query: {
+            filtered: {
+              filter: {
+                bool: {
+                  must: [
+                    { term: { family_id } },
+                    { term: { last_published_version: true } },
+                    { term: { "task.desk": desk } },
+                  ],
+                },
+              },
+            },
+          },
+          sort: [{ rewrite_sequence: "desc" }, { publish_sequence_no: "desc" }],
+          size: 1,
+        },
+      },
+    });
+
+    return _items[0];
+  } catch {
+    return undefined;
+  }
+};
+
 const extension: IExtension = {
   activate: ({ localization: { gettext } }) => {
     const result: IExtensionActivationResult = {
@@ -31,19 +68,24 @@ const extension: IExtension = {
           },
         ],
         authoring: {
-          // There seems to be a bug where current === next so we are fetching the current article from API instead of relying on current from FE
-          onUpdateBefore: async (_, next) =>
-            superdesk.entities.article.get(next._id).then(
-              (current) => ({
+          onUpdateBefore: async (_, next) => {
+            try {
+              const current = await getLatestPublished(next);
+
+              return {
                 ...next,
                 extra: {
                   ...next.extra,
                   isBroadcastUpdated:
-                    (current.body_html ?? "") !== (next.body_html ?? ""),
+                    (current &&
+                      (current.body_html ?? "") !== (next.body_html ?? "")) ??
+                    next.extra?.isBroadcastUpdated,
                 },
-              }),
-              () => next,
-            ),
+              };
+            } catch {
+              return next;
+            }
+          },
         },
       },
     };
@@ -80,9 +122,9 @@ const SummarizationWidget = ({ article }: { article: IArticle }) => {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          headline: encodeURIComponent(article.headline ?? ""),
-          slugline: encodeURIComponent(article.slugline ?? ""),
-          body_html: encodeURIComponent(article.body_html ?? ""),
+          headline: article.headline ?? "",
+          slugline: article.slugline ?? "",
+          body_html: article.body_html ?? "",
         }),
         credentials: "include",
         onmessage(event) {
