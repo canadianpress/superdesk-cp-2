@@ -24,9 +24,7 @@ class SetDistributionOnPublishTestCase(IsolatedAsyncioTestCase):
             "qcode": cp.PRINT_BROADCAST,
             "scheme": cp.DISTRIBUTION,
         }
-        vocabularies = SimpleNamespace(
-            get_items_async=AsyncMock(return_value=[target])
-        )
+        vocabularies = SimpleNamespace(get_items_async=AsyncMock(return_value=[target]))
         item = {
             "subject": [
                 {"name": cp.PRINT, "qcode": cp.PRINT, "scheme": cp.DISTRIBUTION},
@@ -60,9 +58,7 @@ class SetDistributionOnPublishTestCase(IsolatedAsyncioTestCase):
             "qcode": cp.PRINT,
             "scheme": cp.DISTRIBUTION,
         }
-        vocabularies = SimpleNamespace(
-            get_items_async=AsyncMock(return_value=[target])
-        )
+        vocabularies = SimpleNamespace(get_items_async=AsyncMock(return_value=[target]))
         item = {
             "subject": [
                 {
@@ -90,9 +86,7 @@ class SetDistributionOnPublishTestCase(IsolatedAsyncioTestCase):
             "qcode": cp.PRINT_BROADCAST,
             "scheme": cp.DISTRIBUTION,
         }
-        vocabularies = SimpleNamespace(
-            get_items_async=AsyncMock(return_value=[target])
-        )
+        vocabularies = SimpleNamespace(get_items_async=AsyncMock(return_value=[target]))
         item = {
             "subject": [
                 {"name": cp.PRINT, "qcode": cp.PRINT, "scheme": cp.DISTRIBUTION}

@@ -1,12 +1,12 @@
 from collections.abc import AsyncIterator
 from logging import getLogger
-from typing import Any
+from typing import Any, cast
 from uuid import uuid4
 
 import aiohttp
 from apps.auth import get_user
 from eve.render import send_response
-from quart import Response, current_app, request
+from quart import Quart, Response, current_app, request
 from quart.json import dumps, loads
 from quart_babel import gettext as _
 from superdesk import get_resource_service
@@ -18,6 +18,7 @@ from superdesk.resource import Resource
 from superdesk.text_utils import get_text
 from superdesk.utc import utcnow
 from superdesk.utils import get_cors_headers
+from werkzeug.local import LocalProxy
 
 from cp.archive_search import ArchiveSearchProvider
 
@@ -139,7 +140,7 @@ async def _get_research_tool_chat_response(
                 "chat_id": chat_id,
                 "user_email": user_email,
                 "config": current_app.config,
-                "app": current_app._get_current_object(),
+                "app": cast(LocalProxy[Quart], current_app)._get_current_object(),
             },
         ),
         mimetype="text/event-stream",
@@ -740,7 +741,11 @@ def _generate_prompt(*, headline: str, slugline: str, body_html: str) -> str:
         "Follow these broadcast style rules unless CP Style says otherwise:",
         "- One idea per sentence. Split long sentences with multiple clauses into separate sentences.",
         "- Avoid repeating the same key word twice in one sentence (e.g., don't say 'fire' twice).",
-        "- Don't state a number or count (e.g., 'three investigations') unless the reason is clear from context; otherwise use the general term ('under investigation').",
+        (
+            "- Don't state a number or count (e.g., 'three investigations') unless "
+            "the reason is clear from context; otherwise use the general term "
+            "('under investigation')."
+        ),
         "- Put attribution and background in their own sentence rather than embedding it mid-sentence.",
         f"Headline: {headline}",
         f"Slugline: {slugline}",
