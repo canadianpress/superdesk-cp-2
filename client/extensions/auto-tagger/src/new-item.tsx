@@ -2,7 +2,7 @@ import * as React from 'react';
 import {INewItem, entityGroups} from './auto-tagging';
 import {ISuperdesk} from 'superdesk-api';
 
-import {Select, Option, Alert} from 'superdesk-ui-framework/react';
+import {Select, Option, Alert, Input} from 'superdesk-ui-framework/react';
 
 import {ITagUi} from './types';
 import {getGroups} from './groups';
@@ -91,27 +91,18 @@ export function getNewItemComponent(superdesk: ISuperdesk): React.ComponentType<
                         }
 
                         <div className="form__row">
-                            <div className="sd-input">
-                                <label
-                                    className="sd-input__label"
-                                    htmlFor="at-name"
-                                >
-                                    {gettext('Name')}
-                                </label>
-
-                                <input
-                                    id="at-name"
-                                    className="sd-input__input"
+                                <Input
                                     type="text"
+                                    label={gettext('Name')}
                                     value={item.name ?? ''}
-                                    onChange={(event) => {
+                                    onChange={(name) => {
                                         onChange({
                                             ...item,
-                                            name: event.target.value,
+                                            name,
                                         });
                                     }}
+                                    required
                                 />
-                            </div>
                         </div>
 
                         {/*
@@ -147,6 +138,7 @@ export function getNewItemComponent(superdesk: ISuperdesk): React.ComponentType<
                                         onChange={(value) => {
                                             this.setState({entityType: value || null});
                                         }}
+                                        required
                                     >
                                         <Option value={''}>{gettext('Select type')}</Option>
                                         {
