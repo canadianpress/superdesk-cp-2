@@ -145,10 +145,10 @@ export function getNewItemComponent(superdesk: ISuperdesk): React.ComponentType<
                                         label={gettext('Tag type')}
                                         value={this.state.entityType ?? ''}
                                         onChange={(value) => {
-                                            this.setState({entityType: value});
+                                            this.setState({entityType: value || null});
                                         }}
                                     >
-                                        <Option>{gettext('Select type')}</Option>
+                                        <Option value={''}>{gettext('Select type')}</Option>
                                         {
                                             entityGroupsWithLabels.map((g, id) => (
                                                 <Option key={id} value={id}>{g.singular}</Option>
