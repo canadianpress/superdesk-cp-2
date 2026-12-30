@@ -37,8 +37,8 @@ export function getGroups(superdesk: ISuperdesk): OrderedMap<string, IGroupLabel
     });
 
     groups = groups.set('subject', {
-        singular: gettext('Subject'),
-        plural: gettext('Subjects'),
+        singular: gettext('Creative Work'),
+        plural: gettext('Creative Works'),
     });
     return groups;
 }

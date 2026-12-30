@@ -467,6 +467,7 @@ class Semaphore(AIServiceBase):
                 "Organization": "http://cv.cp.org/Organizations/",
                 "Person": "http://cv.cp.org/People/",
                 "Event": "http://cv.cp.org/Events/",
+                "Subject": "http://cv.cp.org/Subjects/"
             }
             media_topic_labels = {}
             media_topic_guids = {}
@@ -595,7 +596,7 @@ class Semaphore(AIServiceBase):
                     score = elem.get("score", 0)
                     id = elem.get("id")
 
-                    if name in ["Organization", "Person", "Place", "Event"]:
+                    if name in ["Organization", "Person", "Place", "Event", "Subject"]:
                         add_tag(name, value, id, score)
                     elif name == "Media Topic":
                         qcode = elem.get("id")

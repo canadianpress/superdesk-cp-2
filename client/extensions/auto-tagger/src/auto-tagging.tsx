@@ -16,7 +16,7 @@ import { noop } from 'lodash';
 import memoizeOne from 'memoize-one';
 import { AdminPanel } from './admin-panel';
 
-export const entityGroups = OrderedSet(['place', 'person', 'organisation', 'event',]);
+export const entityGroups = OrderedSet(['place', 'person', 'organisation', 'event', 'subject']);
 
 export type INewItem = Partial<ITagUi>;
 
